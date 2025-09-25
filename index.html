@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercise Tracker</title>
+  <style>
+    body { text-align: center; font-family: Arial; background: #111; color: #fff; }
+    select { padding: 10px; margin: 20px; font-size: 16px; }
+    img { border: 5px solid #fff; border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <h1>Exercise Tracker</h1>
+
+  <form method="POST" action="/set_exercise">
+    <label for="exercise">Choose Exercise:</label>
+    <select name="exercise" id="exercise" onchange="this.form.submit()">
+      <option value="bicep">Bicep Curls</option>
+      <option value="raise">Arm Raises</option>
+      <option value="rotation">Arm Rotation</option>
+    </select>
+  </form>
+
+  <h2>Live Camera Feed</h2>
+  <img src="{{ url_for('video') }}" width="800">
+</body>
+</html>
